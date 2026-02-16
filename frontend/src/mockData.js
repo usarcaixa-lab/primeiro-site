@@ -51,7 +51,7 @@ export const categories = [
 ];
 
 export const products = [
-  // Survival
+  // ===== SURVIVAL =====
   {
     id: 1,
     name: 'COPA Mensal Survival',
@@ -135,7 +135,7 @@ export const products = [
     features: ['3 meses de ELITE', 'Máximo benefício', 'Melhor custo-benefício']
   },
   
-  // Semi-Anarquia
+  // ===== SEMI-ANARQUIA =====
   {
     id: 10,
     name: 'COPA Mensal Anarquia',
@@ -219,7 +219,7 @@ export const products = [
     features: ['3 meses de ELITE', 'Máximo benefício', 'Melhor oferta']
   },
   
-  // Practice
+  // ===== PRACTICE =====
   {
     id: 19,
     name: 'VIP Mensal Practice',
@@ -238,6 +238,106 @@ export const products = [
     description: 'VIP por 3 meses no Practice',
     image: 'https://cdn.centralcart.io/stores/8622/packages/84f5462d-e8c6-4f8c-bd80-fbfd65786a55.png',
     features: ['3 meses de acesso', 'Kit PvP', 'Economia de 25%']
+  },
+
+  // ===== COSMÉTICOS =====
+  {
+    id: 21,
+    name: 'Esconder Nick',
+    price: 19.90,
+    category: 'cosmeticos',
+    description: 'Esconda seu nickname no servidor',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/8d616381-19b2-4cb4-8448-d54c9ef1c206.png',
+    features: ['Nick invisível', 'Privacidade total', 'Ativação imediata']
+  },
+  {
+    id: 22,
+    name: 'Clan Tags Amarela, Verde e Azul',
+    price: 16.90,
+    category: 'cosmeticos',
+    description: 'Tags coloridas para seu clan',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/6ede06b0-e91c-4d8a-b7c7-4dce2df47c38.png',
+    features: ['3 cores disponíveis', 'Tag personalizada', 'Destaque no chat']
+  },
+  {
+    id: 23,
+    name: 'Clan Tags Branca, Rosa e Roxa',
+    price: 16.90,
+    category: 'cosmeticos',
+    description: 'Tags coloridas premium para seu clan',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/5d50b3b1-d5d8-4e28-bbb6-62269f748bb2.png',
+    features: ['3 cores premium', 'Tag personalizada', 'Estilo único']
+  },
+
+  // ===== EVENTOS =====
+  {
+    id: 24,
+    name: 'Evento',
+    price: 24.90,
+    category: 'eventos',
+    description: 'Participação em evento especial',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/d5386024-c28a-4d7c-9661-585b599754e7.png',
+    features: ['Acesso ao evento', 'Recompensas exclusivas', 'Experiência única'],
+    esgotado: true
+  },
+  {
+    id: 25,
+    name: 'Copa',
+    price: 119.90,
+    category: 'eventos',
+    description: 'Participação na Copa do servidor',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/a74135be-5aa7-4cd1-911e-b3cfc1c216c2.png',
+    features: ['Acesso à Copa', 'Prêmios especiais', 'Competição épica'],
+    esgotado: true
+  },
+
+  // ===== PUNIÇÕES =====
+  {
+    id: 26,
+    name: 'Unban',
+    price: 39.90,
+    category: 'punicoes',
+    description: 'Remova seu banimento do servidor',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/8d201c19-d461-496d-bc88-1a489475d917.png',
+    features: ['Remoção de ban', 'Processamento imediato', 'Volta ao servidor']
+  },
+  {
+    id: 27,
+    name: 'Unmute',
+    price: 19.90,
+    category: 'punicoes',
+    description: 'Remova seu silenciamento do chat',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/52ab9271-fe76-434b-9a0e-c48c2f1e4821.png',
+    features: ['Remoção de mute', 'Volte a conversar', 'Ativação rápida']
+  },
+  {
+    id: 28,
+    name: 'Unban no Discord',
+    price: 9.90,
+    category: 'punicoes',
+    description: 'Remova seu ban do Discord do servidor',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/9c7441aa-198e-46d4-b426-1433ab1c635e.png',
+    features: ['Desbloqueio Discord', 'Volte à comunidade', 'Processamento rápido']
+  },
+
+  // ===== SEGURANÇA =====
+  {
+    id: 29,
+    name: 'Migração de Conta',
+    price: 29.90,
+    category: 'seguranca',
+    description: 'Migre sua conta com segurança',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/e46562d6-5b6d-438d-86f4-5d83fccf9380.png',
+    features: ['Transferência segura', 'Dados preservados', 'Suporte incluso']
+  },
+  {
+    id: 30,
+    name: 'Troca de Senha',
+    price: 12.90,
+    category: 'seguranca',
+    description: 'Altere sua senha com assistência',
+    image: 'https://cdn.centralcart.io/stores/8622/packages/f09f6c8c-99a7-466b-b0e6-f944162db363.png',
+    features: ['Recuperação de conta', 'Nova senha segura', 'Suporte dedicado']
   }
 ];
 
