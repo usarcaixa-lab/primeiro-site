@@ -151,12 +151,16 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                           <span className="text-lg font-bold">Total:</span>
                           <span className="text-2xl font-bold text-purple-400">R$ {cartTotal.toFixed(2)}</span>
                         </div>
-                        <Button 
-                          className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                          onClick={() => navigate('/checkout')}
-                        >
-                          Ir para a compra
-                        </Button>
+                        <SheetTrigger asChild>
+                          <Button 
+                            className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                            onClick={() => {
+                              setTimeout(() => navigate('/checkout'), 100);
+                            }}
+                          >
+                            Ir para a compra
+                          </Button>
+                        </SheetTrigger>
                       </div>
                     </>
                   )}
