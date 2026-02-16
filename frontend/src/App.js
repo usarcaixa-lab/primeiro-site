@@ -10,24 +10,29 @@ import Checkout from './components/Checkout';
 import { Toaster } from './components/ui/toaster';
 import './App.css';
 
-const Home = ({ addToCart }) => {
+const Home = ({ addToCart, searchedProduct }) => {
   return (
     <>
       <Hero />
-      <Categories addToCart={addToCart} />
+      <Categories addToCart={addToCart} searchedProduct={searchedProduct} />
       <InfoSection />
       <FAQ />
     </>
   );
 };
 
-const Layout = ({ children, cartItems, removeFromCart, cartTotal }) => {
+const Layout = ({ children, cartItems, removeFromCart, cartTotal, onProductSearch }) => {
   const location = useLocation();
   const isCheckout = location.pathname === '/checkout';
   
   return (
     <div className="min-h-screen bg-[#0f0f23]">
-      <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
+      <Header 
+        cartItems={cartItems} 
+        removeFromCart={removeFromCart} 
+        cartTotal={cartTotal}
+        onProductSearch={onProductSearch}
+      />
       {children}
       {!isCheckout && <Footer />}
       <Toaster />
@@ -38,6 +43,7 @@ const Layout = ({ children, cartItems, removeFromCart, cartTotal }) => {
 function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartTotal, setCartTotal] = useState(0);
+  const [searchedProduct, setSearchedProduct] = useState(null);
 
   useEffect(() => {
     // Load cart from localStorage
@@ -74,11 +80,22 @@ function App() {
     }
   };
 
+  const handleProductSearch = (product) => {
+    setSearchedProduct(product);
+    // Reset after a moment so subsequent searches work
+    setTimeout(() => setSearchedProduct(null), 2000);
+  };
+
   return (
     <BrowserRouter>
-      <Layout cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal}>
+      <Layout 
+        cartItems={cartItems} 
+        removeFromCart={removeFromCart} 
+        cartTotal={cartTotal}
+        onProductSearch={handleProductSearch}
+      >
         <Routes>
-          <Route path="/" element={<Home addToCart={addToCart} />} />
+          <Route path="/" element={<Home addToCart={addToCart} searchedProduct={searchedProduct} />} />
           <Route path="/checkout" element={<Checkout cartItems={cartItems} cartTotal={cartTotal} />} />
         </Routes>
       </Layout>
