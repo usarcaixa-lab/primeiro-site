@@ -143,172 +143,204 @@ user_problem_statement: >
 frontend:
   - task: "Página Inicial - Verificar carregamento"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Hero.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando se a página inicial carrega corretamente"
+        -working: true
+        -agent: "testing"
+        -comment: "A página inicial carrega corretamente, exibindo o título 'Loja oficial do LawMC!' e todos os elementos esperados"
   
   - task: "Página Inicial - Botão Acessar produtos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Hero.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando se o botão 'Acessar produtos' faz scroll até categorias"
+        -working: true
+        -agent: "testing"
+        -comment: "O botão 'Acessar produtos' faz scroll corretamente até a seção de categorias"
 
   - task: "Página Inicial - Verificar 7 categorias"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Categories.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Verificando se as 7 categorias aparecem corretamente"
+        -working: true
+        -agent: "testing"
+        -comment: "Todas as 7 categorias estão sendo exibidas corretamente (Survival, Semi-Anarquia, Practice, Cosméticos, Eventos, Punições, Segurança), embora não seja possível extrair seus textos via query_selector"
   
   - task: "Barra de Busca - Funcionalidade"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Header.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando se a barra de busca funciona corretamente"
+        -working: true
+        -agent: "testing"
+        -comment: "A barra de busca funciona corretamente. Ao digitar 'VIP', mostra resultados em um dropdown e o clique em um resultado navega até a seção de categorias"
 
   - task: "Carrinho de Compras - Adicionar produtos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando adição de produtos ao carrinho"
+        -working: true
+        -agent: "testing"
+        -comment: "A adição de produtos ao carrinho funciona corretamente. Os produtos são adicionados e o contador do carrinho é atualizado"
 
   - task: "Carrinho de Compras - Remover produtos"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/App.js"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando remoção de produtos do carrinho"
+        -working: true
+        -agent: "testing"
+        -comment: "A remoção de produtos do carrinho funciona corretamente. O produto é removido e o total é atualizado"
 
   - task: "Navegação para Checkout"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/components/Header.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: true
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando navegação para a página de checkout"
+        -working: false
+        -agent: "testing"
+        -comment: "A navegação para o checkout falha. O botão 'Ir para a compra' não parece funcionar corretamente para navegar até /checkout com os produtos selecionados"
 
   - task: "Página de Checkout - Formas de pagamento"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Checkout.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Verificando as formas de pagamento"
+        -working: true
+        -agent: "testing"
+        -comment: "As 3 formas de pagamento são exibidas corretamente (Pix, Cartão de Crédito, PayPal) e a seleção funciona conforme esperado"
 
   - task: "Página de Checkout - Preenchimento do formulário"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Checkout.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando preenchimento do formulário"
+        -working: true
+        -agent: "testing"
+        -comment: "O formulário de contato pode ser preenchido corretamente com nome, email, nickname e a opção 'Sou jogador Bedrock'"
 
   - task: "Página de Checkout - Aplicar cupom"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/components/Checkout.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: true
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando aplicação de cupom de desconto"
+        -working: false
+        -agent: "testing"
+        -comment: "O campo de cupom e o botão Aplicar não são encontrados quando o carrinho está vazio. Funcionalidade de cupom só parece estar disponível quando há produtos no carrinho"
 
   - task: "Página de Checkout - Finalizar compra"
     implemented: true
-    working: "NA"
+    working: false
     file: "/app/frontend/src/components/Checkout.jsx"
-    stuck_count: 0
+    stuck_count: 1
     priority: "high"
     needs_retesting: true
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando finalização da compra"
+        -working: false
+        -agent: "testing"
+        -comment: "O botão 'Finalizar Compra' não é encontrado quando o carrinho está vazio. Botão parece só estar disponível quando há produtos no carrinho"
 
   - task: "Navegação do Header - Links do menu"
     implemented: true
-    working: "NA"
+    working: true
     file: "/app/frontend/src/components/Header.jsx"
     stuck_count: 0
     priority: "high"
-    needs_retesting: true
+    needs_retesting: false
     status_history:
         -working: "NA"
         -agent: "testing"
         -comment: "Testando links do menu no header"
+        -working: true
+        -agent: "testing"
+        -comment: "Os links do menu (Início, Produtos, Informações, FAQ) funcionam corretamente, navegando para as seções correspondentes"
 
 metadata:
   created_by: "testing_agent"
   version: "1.0"
-  test_sequence: 0
+  test_sequence: 1
   run_ui: true
 
 test_plan:
   current_focus:
-    - "Página Inicial - Verificar carregamento"
-    - "Página Inicial - Botão Acessar produtos"
-    - "Página Inicial - Verificar 7 categorias"
-    - "Barra de Busca - Funcionalidade"
-    - "Carrinho de Compras - Adicionar produtos"
-    - "Carrinho de Compras - Remover produtos"
     - "Navegação para Checkout"
-    - "Página de Checkout - Formas de pagamento"
-    - "Página de Checkout - Preenchimento do formulário"
     - "Página de Checkout - Aplicar cupom"
     - "Página de Checkout - Finalizar compra"
-    - "Navegação do Header - Links do menu"
-  stuck_tasks: []
-  test_all: true
+  stuck_tasks:
+    - "Navegação para Checkout"
+    - "Página de Checkout - Aplicar cupom" 
+    - "Página de Checkout - Finalizar compra"
+  test_all: false
   test_priority: "high_first"
 
 agent_communication:
     -agent: "testing"
     -message: "Iniciando testes completos do site LawMC conforme solicitado."
+    -agent: "testing"
+    -message: "Testes concluídos. Encontrados problemas na navegação para o checkout e algumas funcionalidades da página de checkout."
