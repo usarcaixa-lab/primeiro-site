@@ -1,38 +1,62 @@
-import { useEffect } from "react";
-import "@/App.css";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
-import axios from "axios";
-
-const BACKEND_URL = process.env.REACT_APP_BACKEND_URL;
-const API = `${BACKEND_URL}/api`;
+import React, { useState, useEffect } from 'react';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import Header from './components/Header';
+import Hero from './components/Hero';
+import Categories from './components/Categories';
+import InfoSection from './components/InfoSection';
+import FAQ from './components/FAQ';
+import Footer from './components/Footer';
+import { Toaster } from './components/ui/toaster';
+import './App.css';
 
 const Home = () => {
-  const helloWorldApi = async () => {
-    try {
-      const response = await axios.get(`${API}/`);
-      console.log(response.data.message);
-    } catch (e) {
-      console.error(e, `errored out requesting / api`);
+  const [cartItems, setCartItems] = useState([]);
+  const [cartTotal, setCartTotal] = useState(0);
+
+  useEffect(() => {
+    // Load cart from localStorage
+    const savedCart = localStorage.getItem('bawmc_cart');
+    if (savedCart) {
+      try {
+        const parsed = JSON.parse(savedCart);
+        setCartItems(parsed);
+      } catch (e) {
+        console.error('Error loading cart:', e);
+      }
+    }
+  }, []);
+
+  useEffect(() => {
+    // Calculate total
+    const total = cartItems.reduce((sum, item) => sum + item.price, 0);
+    setCartTotal(total);
+    
+    // Save to localStorage
+    localStorage.setItem('bawmc_cart', JSON.stringify(cartItems));
+  }, [cartItems]);
+
+  const addToCart = (product) => {
+    setCartItems([...cartItems, product]);
+  };
+
+  const removeFromCart = (productId) => {
+    const index = cartItems.findIndex(item => item.id === productId);
+    if (index > -1) {
+      const newCart = [...cartItems];
+      newCart.splice(index, 1);
+      setCartItems(newCart);
     }
   };
 
-  useEffect(() => {
-    helloWorldApi();
-  }, []);
-
   return (
-    <div>
-      <header className="App-header">
-        <a
-          className="App-link"
-          href="https://emergent.sh"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <img src="https://avatars.githubusercontent.com/in/1201222?s=120&u=2686cf91179bbafbc7a71bfbc43004cf9ae1acea&v=4" />
-        </a>
-        <p className="mt-5">Building something incredible ~!</p>
-      </header>
+    <div className="min-h-screen bg-[#0f0f23]">
+      <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
+      <Hero />
+      <Categories addToCart={addToCart} />
+      <InfoSection />
+      <FAQ />
+      <Footer />
+      <Toaster />
     </div>
   );
 };
@@ -42,9 +66,7 @@ function App() {
     <div className="App">
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />}>
-            <Route index element={<Home />} />
-          </Route>
+          <Route path="/" element={<Home />} />
         </Routes>
       </BrowserRouter>
     </div>
