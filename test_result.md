@@ -101,3 +101,214 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: >
+  Teste completo do site LawMC:
+  1. **Página Inicial:**
+     - Verificar se carrega corretamente
+     - Testar botão "Acessar produtos" - deve fazer scroll suave até a seção de categorias
+     - Verificar se as 7 categorias aparecem (Survival, Semi-Anarquia, Practice, Cosméticos, Eventos, Punições, Segurança)
+  2. **Barra de Busca:**
+     - Digitar "VIP" na barra de busca
+     - Verificar se aparece dropdown com resultados
+     - Clicar em um resultado e ver se navega corretamente
+  3. **Carrinho de Compras:**
+     - Clicar em uma categoria (ex: Survival)
+     - Adicionar 2 produtos ao carrinho
+     - Abrir o carrinho pelo ícone no header
+     - Verificar se mostra os 2 produtos e o total correto
+     - Remover 1 produto
+     - Verificar se o total atualiza
+  4. **Navegação para Checkout:**
+     - Com itens no carrinho, clicar em "Ir para a compra"
+     - Verificar se navega para /checkout
+     - Verificar se os produtos aparecem no resumo do pedido
+  5. **Página de Checkout:**
+     - Verificar as 3 formas de pagamento (Pix, Cartão, PayPal)
+     - Clicar em cada forma de pagamento e verificar seleção visual
+     - Preencher todos os campos do formulário:
+       * Nome: "João Silva"
+       * Email: "joao@test.com"
+       * Marcar checkbox "Sou jogador Bedrock"
+       * Nickname: "JoaoGamer"
+     - Tentar aplicar cupom "lawmc10"
+     - Verificar se desconto é aplicado
+     - Clicar em "Finalizar Compra"
+     - Verificar se aparece toast de sucesso
+  6. **Navegação do Header:**
+     - Testar todos os links do menu (Início, Produtos, Informações, FAQ)
+     - Verificar se fazem scroll correto ou navegam corretamente
+     - Do checkout, clicar no logo para voltar à home
+
+frontend:
+  - task: "Página Inicial - Verificar carregamento"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Hero.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando se a página inicial carrega corretamente"
+  
+  - task: "Página Inicial - Botão Acessar produtos"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Hero.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando se o botão 'Acessar produtos' faz scroll até categorias"
+
+  - task: "Página Inicial - Verificar 7 categorias"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Categories.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Verificando se as 7 categorias aparecem corretamente"
+  
+  - task: "Barra de Busca - Funcionalidade"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando se a barra de busca funciona corretamente"
+
+  - task: "Carrinho de Compras - Adicionar produtos"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando adição de produtos ao carrinho"
+
+  - task: "Carrinho de Compras - Remover produtos"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/App.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando remoção de produtos do carrinho"
+
+  - task: "Navegação para Checkout"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando navegação para a página de checkout"
+
+  - task: "Página de Checkout - Formas de pagamento"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Checkout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Verificando as formas de pagamento"
+
+  - task: "Página de Checkout - Preenchimento do formulário"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Checkout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando preenchimento do formulário"
+
+  - task: "Página de Checkout - Aplicar cupom"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Checkout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando aplicação de cupom de desconto"
+
+  - task: "Página de Checkout - Finalizar compra"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Checkout.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando finalização da compra"
+
+  - task: "Navegação do Header - Links do menu"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/components/Header.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        -working: "NA"
+        -agent: "testing"
+        -comment: "Testando links do menu no header"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 0
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "Página Inicial - Verificar carregamento"
+    - "Página Inicial - Botão Acessar produtos"
+    - "Página Inicial - Verificar 7 categorias"
+    - "Barra de Busca - Funcionalidade"
+    - "Carrinho de Compras - Adicionar produtos"
+    - "Carrinho de Compras - Remover produtos"
+    - "Navegação para Checkout"
+    - "Página de Checkout - Formas de pagamento"
+    - "Página de Checkout - Preenchimento do formulário"
+    - "Página de Checkout - Aplicar cupom"
+    - "Página de Checkout - Finalizar compra"
+    - "Navegação do Header - Links do menu"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+    -agent: "testing"
+    -message: "Iniciando testes completos do site LawMC conforme solicitado."
