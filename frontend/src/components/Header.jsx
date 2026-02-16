@@ -11,20 +11,21 @@ import {
 
 const Header = ({ cartItems, removeFromCart, cartTotal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0f0f23]/95 backdrop-blur-sm border-b border-purple-500/20">
       <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+        <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <div className="text-2xl font-bold text-white">
+            <a href="/" className="text-2xl font-bold text-white flex items-center">
               <span className="text-purple-400">Law</span>MC
-            </div>
+            </a>
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6">
             <a href="#home" className="text-gray-300 hover:text-purple-400 transition-colors">
               Início
             </a>
@@ -38,6 +39,19 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
               FAQ
             </a>
           </nav>
+
+          {/* Search Bar */}
+          <div className="hidden md:flex flex-1 max-w-md">
+            <div className="relative w-full">
+              <input
+                type="text"
+                placeholder="Buscar produto"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+              />
+            </div>
+          </div>
 
           {/* Cart */}
           <div className="flex items-center space-x-4">
@@ -82,7 +96,10 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                           <span className="text-lg font-bold">Total:</span>
                           <span className="text-2xl font-bold text-purple-400">R$ {cartTotal.toFixed(2)}</span>
                         </div>
-                        <Button className="w-full bg-purple-600 hover:bg-purple-700 text-white">
+                        <Button 
+                          className="w-full bg-purple-600 hover:bg-purple-700 text-white"
+                          onClick={() => window.location.href = '/checkout'}
+                        >
                           Ir para a compra
                         </Button>
                       </div>
