@@ -15,7 +15,7 @@ const Home = () => {
 
   useEffect(() => {
     // Load cart from localStorage
-    const savedCart = localStorage.getItem('bawmc_cart');
+    const savedCart = localStorage.getItem('lawmc_cart');
     if (savedCart) {
       try {
         const parsed = JSON.parse(savedCart);
@@ -32,7 +32,7 @@ const Home = () => {
     setCartTotal(total);
     
     // Save to localStorage
-    localStorage.setItem('bawmc_cart', JSON.stringify(cartItems));
+    localStorage.setItem('lawmc_cart', JSON.stringify(cartItems));
   }, [cartItems]);
 
   const addToCart = (product) => {

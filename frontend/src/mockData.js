@@ -255,7 +255,7 @@ export const faqs = [
   {
     id: 3,
     question: 'Como funciona o suporte?',
-    answer: 'Nosso suporte está disponível através do Discord no canal #tickets ou pelo email suporte@bawmc.net'
+    answer: 'Nosso suporte está disponível através do Discord no canal #tickets ou pelo email suporte@lawmc.net'
   },
   {
     id: 4,

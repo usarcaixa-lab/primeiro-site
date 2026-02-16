@@ -19,7 +19,7 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
           {/* Logo */}
           <div className="flex items-center space-x-2">
             <div className="text-2xl font-bold text-white">
-              <span className="text-purple-400">Baw</span>MC
+              <span className="text-purple-400">Law</span>MC
             </div>
           </div>
 

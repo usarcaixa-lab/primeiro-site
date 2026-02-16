@@ -12,7 +12,7 @@ const InfoSection = () => {
     {
       icon: <Headphones className="h-8 w-8 text-purple-400" />,
       title: 'Suporte',
-      description: 'Em caso de dúvidas, entre em contato com o nosso suporte via Discord ou pelo email suporte@bawmc.net.'
+      description: 'Em caso de dúvidas, entre em contato com o nosso suporte via Discord ou pelo email suporte@lawmc.net.'
     },
     {
       icon: <Shield className="h-8 w-8 text-purple-400" />,
@@ -42,7 +42,7 @@ const InfoSection = () => {
             <div className="absolute inset-0 bg-gradient-to-r from-purple-900/90 to-pink-900/80"></div>
             <div className="relative z-10 max-w-3xl">
               <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-                Bem-vindo à Loja do BawMC
+                Bem-vindo à Loja do LawMC
               </h2>
               <div className="space-y-4 text-gray-200">
                 <p className="text-lg">
@@ -73,7 +73,7 @@ const InfoSection = () => {
                     </div>
                     <div>
                       <h3 className="font-bold text-white mb-1">Dúvidas ou problemas?</h3>
-                      <p className="text-sm">Abra um ticket no canal <strong>#tickets</strong> do nosso Discord: <a href="https://discord.bawmc.net" className="text-purple-300 hover:text-purple-200 underline">discord.bawmc.net</a> ou envie um email para <a href="mailto:suporte@bawmc.net" className="text-purple-300 hover:text-purple-200 underline">suporte@bawmc.net</a></p>
+                      <p className="text-sm">Abra um ticket no canal <strong>#tickets</strong> do nosso Discord: <a href="https://discord.lawmc.net" className="text-purple-300 hover:text-purple-200 underline">discord.lawmc.net</a> ou envie um email para <a href="mailto:suporte@lawmc.net" className="text-purple-300 hover:text-purple-200 underline">suporte@lawmc.net</a></p>
                     </div>
                   </div>
                 </div>

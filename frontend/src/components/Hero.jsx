@@ -28,7 +28,7 @@ const Hero = () => {
           {/* Logo/Title */}
           <div className="space-y-4 animate-fade-in">
             <h1 className="text-6xl md:text-8xl font-bold text-white mb-4">
-              Loja oficial do <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">BawMC</span>!
+              Loja oficial do <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">LawMC</span>!
             </h1>
             <p className="text-xl md:text-2xl text-gray-300">
               Adquira VIPs, Gemas, Unbans e muito mais!
@@ -51,7 +51,7 @@ const Hero = () => {
           <div className="pt-12">
             <div className="inline-block bg-purple-500/20 backdrop-blur-sm border border-purple-500/30 rounded-lg px-6 py-3">
               <p className="text-purple-300 text-sm mb-1">Conecte-se ao servidor:</p>
-              <p className="text-white text-xl font-mono font-bold">bawmc.net</p>
+              <p className="text-white text-xl font-mono font-bold">lawmc.net</p>
             </div>
           </div>
         </div>
