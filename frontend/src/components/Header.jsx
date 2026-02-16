@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { ShoppingCart, Menu, X } from 'lucide-react';
+import { ShoppingCart, Menu, X, Search } from 'lucide-react';
 import { Button } from './ui/button';
+import { useNavigate } from 'react-router-dom';
 import {
   Sheet,
   SheetContent,
@@ -8,10 +9,41 @@ import {
   SheetTitle,
   SheetTrigger,
 } from './ui/sheet';
+import { products } from '../mockData';
 
 const Header = ({ cartItems, removeFromCart, cartTotal }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState([]);
+  const [showSearchResults, setShowSearchResults] = useState(false);
+  const navigate = useNavigate();
+
+  const handleSearch = (query) => {
+    setSearchQuery(query);
+    if (query.trim().length > 0) {
+      const filtered = products.filter(product => 
+        product.name.toLowerCase().includes(query.toLowerCase()) ||
+        product.description.toLowerCase().includes(query.toLowerCase())
+      );
+      setSearchResults(filtered);
+      setShowSearchResults(true);
+    } else {
+      setSearchResults([]);
+      setShowSearchResults(false);
+    }
+  };
+
+  const scrollToSection = (sectionId) => {
+    if (window.location.pathname !== '/') {
+      navigate('/');
+      setTimeout(() => {
+        document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+      }, 100);
+    } else {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+    }
+    setMobileMenuOpen(false);
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-[#0f0f23]/95 backdrop-blur-sm border-b border-purple-500/20">
@@ -19,37 +51,60 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
         <div className="flex items-center justify-between h-16 gap-4">
           {/* Logo */}
           <div className="flex items-center space-x-2">
-            <a href="/" className="text-2xl font-bold text-white flex items-center">
+            <button onClick={() => navigate('/')} className="text-2xl font-bold text-white flex items-center hover:opacity-80 transition-opacity">
               <span className="text-purple-400">Law</span>MC
-            </a>
+            </button>
           </div>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <a href="#home" className="text-gray-300 hover:text-purple-400 transition-colors">
+            <button onClick={() => scrollToSection('home')} className="text-gray-300 hover:text-purple-400 transition-colors">
               Início
-            </a>
-            <a href="#categories" className="text-gray-300 hover:text-purple-400 transition-colors">
+            </button>
+            <button onClick={() => scrollToSection('categories')} className="text-gray-300 hover:text-purple-400 transition-colors">
               Produtos
-            </a>
-            <a href="#info" className="text-gray-300 hover:text-purple-400 transition-colors">
+            </button>
+            <button onClick={() => scrollToSection('info')} className="text-gray-300 hover:text-purple-400 transition-colors">
               Informações
-            </a>
-            <a href="#faq" className="text-gray-300 hover:text-purple-400 transition-colors">
+            </button>
+            <button onClick={() => scrollToSection('faq')} className="text-gray-300 hover:text-purple-400 transition-colors">
               FAQ
-            </a>
+            </button>
           </nav>
 
           {/* Search Bar */}
-          <div className="hidden md:flex flex-1 max-w-md">
+          <div className="hidden md:flex flex-1 max-w-md relative">
             <div className="relative w-full">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-500" />
               <input
                 type="text"
                 placeholder="Buscar produto"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg px-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
+                onChange={(e) => handleSearch(e.target.value)}
+                onFocus={() => searchQuery && setShowSearchResults(true)}
+                onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
+                className="w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg pl-10 pr-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
               />
+              
+              {/* Search Results Dropdown */}
+              {showSearchResults && searchResults.length > 0 && (
+                <div className="absolute top-full mt-2 w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg shadow-lg max-h-96 overflow-y-auto z-50">
+                  {searchResults.map((product) => (
+                    <div
+                      key={product.id}
+                      className="p-3 hover:bg-purple-500/10 cursor-pointer border-b border-purple-500/10 last:border-b-0"
+                      onClick={() => {
+                        scrollToSection('categories');
+                        setSearchQuery('');
+                        setShowSearchResults(false);
+                      }}
+                    >
+                      <p className="text-white font-medium">{product.name}</p>
+                      <p className="text-sm text-gray-400">{product.category} • R$ {product.price.toFixed(2)}</p>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
 
@@ -75,8 +130,8 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                     <p className="text-gray-400 text-center py-8">Seu carrinho está vazio</p>
                   ) : (
                     <>
-                      {cartItems.map((item) => (
-                        <div key={item.id} className="flex items-center justify-between p-4 bg-purple-500/10 rounded-lg">
+                      {cartItems.map((item, index) => (
+                        <div key={`${item.id}-${index}`} className="flex items-center justify-between p-4 bg-purple-500/10 rounded-lg">
                           <div className="flex-1">
                             <h4 className="text-white font-medium">{item.name}</h4>
                             <p className="text-purple-400 text-sm">R$ {item.price.toFixed(2)}</p>
@@ -98,7 +153,7 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                         </div>
                         <Button 
                           className="w-full bg-purple-600 hover:bg-purple-700 text-white"
-                          onClick={() => window.location.href = '/checkout'}
+                          onClick={() => navigate('/checkout')}
                         >
                           Ir para a compra
                         </Button>
@@ -123,18 +178,18 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
         {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <nav className="md:hidden py-4 space-y-2 border-t border-purple-500/20">
-            <a href="#home" className="block text-gray-300 hover:text-purple-400 transition-colors py-2">
+            <button onClick={() => scrollToSection('home')} className="block w-full text-left text-gray-300 hover:text-purple-400 transition-colors py-2">
               Início
-            </a>
-            <a href="#categories" className="block text-gray-300 hover:text-purple-400 transition-colors py-2">
+            </button>
+            <button onClick={() => scrollToSection('categories')} className="block w-full text-left text-gray-300 hover:text-purple-400 transition-colors py-2">
               Produtos
-            </a>
-            <a href="#info" className="block text-gray-300 hover:text-purple-400 transition-colors py-2">
+            </button>
+            <button onClick={() => scrollToSection('info')} className="block w-full text-left text-gray-300 hover:text-purple-400 transition-colors py-2">
               Informações
-            </a>
-            <a href="#faq" className="block text-gray-300 hover:text-purple-400 transition-colors py-2">
+            </button>
+            <button onClick={() => scrollToSection('faq')} className="block w-full text-left text-gray-300 hover:text-purple-400 transition-colors py-2">
               FAQ
-            </a>
+            </button>
           </nav>
         )}
       </div>
