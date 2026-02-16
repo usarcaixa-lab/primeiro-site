@@ -84,19 +84,9 @@ const Categories = ({ addToCart }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             {categoryProducts.length > 0 ? (
               categoryProducts.map((product) => (
-                <Card key={product.id} className={`bg-purple-500/10 border-purple-500/30 ${product.esgotado ? 'opacity-60' : ''}`}>
-                  {product.destaque && (
-                    <div className="bg-gradient-to-r from-yellow-500 to-orange-500 text-white text-xs font-bold py-1 px-3 rounded-tl-lg w-fit">
-                      DESTAQUE
-                    </div>
-                  )}
-                  {product.esgotado && (
-                    <div className="bg-red-500 text-white text-xs font-bold py-1 px-3 rounded-tl-lg w-fit">
-                      ESTOQUE ESGOTADO
-                    </div>
-                  )}
+                <Card key={product.id} className="bg-purple-500/10 border-purple-500/30">
                   {product.image && (
-                    <div className="aspect-video overflow-hidden">
+                    <div className="aspect-video overflow-hidden rounded-t-lg">
                       <img 
                         src={product.image} 
                         alt={product.name}
@@ -115,7 +105,7 @@ const Categories = ({ addToCart }) => {
                     <ul className="space-y-2">
                       {product.features.map((feature, idx) => (
                         <li key={idx} className="flex items-center text-sm text-gray-300">
-                          <Check className="h-4 w-4 text-green-400 mr-2" />
+                          <Check className="h-4 w-4 text-green-400 mr-2 flex-shrink-0" />
                           {feature}
                         </li>
                       ))}
@@ -126,10 +116,9 @@ const Categories = ({ addToCart }) => {
                     <Button 
                       onClick={() => handleAddToCart(product)}
                       className="bg-purple-600 hover:bg-purple-700 text-white"
-                      disabled={product.esgotado}
                     >
                       <ShoppingCart className="h-4 w-4 mr-2" />
-                      {product.esgotado ? 'Esgotado' : 'Adicionar'}
+                      Adicionar
                     </Button>
                   </CardFooter>
                 </Card>
