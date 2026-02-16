@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { categories, products } from '../mockData';
 import { Button } from './ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from './ui/card';
@@ -12,9 +12,19 @@ import {
 import { ShoppingCart, Check } from 'lucide-react';
 import { toast } from '../hooks/use-toast';
 
-const Categories = ({ addToCart }) => {
+const Categories = ({ addToCart, searchedProduct }) => {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [categoryProducts, setCategoryProducts] = useState([]);
+
+  // Handle searched product
+  useEffect(() => {
+    if (searchedProduct) {
+      const category = categories.find(c => c.slug === searchedProduct.category);
+      if (category) {
+        handleCategoryClick(category);
+      }
+    }
+  }, [searchedProduct]);
 
   const handleCategoryClick = (category) => {
     const filtered = products.filter(p => p.category === category.slug);
@@ -84,7 +94,12 @@ const Categories = ({ addToCart }) => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             {categoryProducts.length > 0 ? (
               categoryProducts.map((product) => (
-                <Card key={product.id} className="bg-purple-500/10 border-purple-500/30">
+                <Card 
+                  key={product.id} 
+                  className={`bg-purple-500/10 border-purple-500/30 transition-all ${
+                    searchedProduct && searchedProduct.id === product.id ? 'ring-2 ring-purple-500 ring-offset-2 ring-offset-[#0f0f23]' : ''
+                  }`}
+                >
                   {product.image && (
                     <div className="aspect-video overflow-hidden rounded-t-lg">
                       <img 
