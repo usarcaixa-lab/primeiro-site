@@ -59,8 +59,7 @@ export const products = [
     category: 'survival',
     description: 'Copa mensal com benefícios exclusivos no Survival',
     image: 'https://cdn.centralcart.io/stores/8622/packages/ed23a194-c13e-43cb-9f53-385bca15d13a.png',
-    features: ['Acesso VIP', 'Itens exclusivos', 'Benefícios mensais'],
-    destaque: true
+    features: ['Acesso VIP', 'Itens exclusivos', 'Benefícios mensais']
   },
   {
     id: 2,
@@ -143,8 +142,7 @@ export const products = [
     category: 'semi-anarquia',
     description: 'Copa mensal no modo Semi-Anarquia',
     image: 'https://cdn.centralcart.io/stores/8622/packages/08ced7d0-926a-4eba-8454-3f45406b419d.png',
-    features: ['Acesso VIP', 'Itens exclusivos', 'Benefícios mensais'],
-    destaque: true
+    features: ['Acesso VIP', 'Itens exclusivos', 'Benefícios mensais']
   },
   {
     id: 11,
@@ -227,8 +225,7 @@ export const products = [
     category: 'practice',
     description: 'VIP mensal para o modo Practice',
     image: 'https://cdn.centralcart.io/stores/8622/packages/433981a0-dc2d-410c-acfa-e9fd8ea9ff34.png',
-    features: ['Kit PvP', 'Comandos Practice', 'Vantagens mensais'],
-    destaque: true
+    features: ['Kit PvP', 'Comandos Practice', 'Vantagens mensais']
   },
   {
     id: 20,
@@ -277,8 +274,7 @@ export const products = [
     category: 'eventos',
     description: 'Participação em evento especial',
     image: 'https://cdn.centralcart.io/stores/8622/packages/d5386024-c28a-4d7c-9661-585b599754e7.png',
-    features: ['Acesso ao evento', 'Recompensas exclusivas', 'Experiência única'],
-    esgotado: true
+    features: ['Acesso ao evento', 'Recompensas exclusivas', 'Experiência única']
   },
   {
     id: 25,
@@ -287,8 +283,7 @@ export const products = [
     category: 'eventos',
     description: 'Participação na Copa do servidor',
     image: 'https://cdn.centralcart.io/stores/8622/packages/a74135be-5aa7-4cd1-911e-b3cfc1c216c2.png',
-    features: ['Acesso à Copa', 'Prêmios especiais', 'Competição épica'],
-    esgotado: true
+    features: ['Acesso à Copa', 'Prêmios especiais', 'Competição épica']
   },
 
   // ===== PUNIÇÕES =====
