@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Categories from './components/Categories';
@@ -17,8 +17,21 @@ const Home = ({ addToCart }) => {
       <Categories addToCart={addToCart} />
       <InfoSection />
       <FAQ />
-      <Footer />
     </>
+  );
+};
+
+const Layout = ({ children, cartItems, removeFromCart, cartTotal }) => {
+  const location = useLocation();
+  const isCheckout = location.pathname === '/checkout';
+  
+  return (
+    <div className="min-h-screen bg-[#0f0f23]">
+      <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
+      {children}
+      {!isCheckout && <Footer />}
+      <Toaster />
+    </div>
   );
 };
 
@@ -62,16 +75,14 @@ function App() {
   };
 
   return (
-    <div className="App">
-      <BrowserRouter>
-        <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
+    <BrowserRouter>
+      <Layout cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal}>
         <Routes>
           <Route path="/" element={<Home addToCart={addToCart} />} />
           <Route path="/checkout" element={<Checkout cartItems={cartItems} cartTotal={cartTotal} />} />
         </Routes>
-        <Toaster />
-      </BrowserRouter>
-    </div>
+      </Layout>
+    </BrowserRouter>
   );
 }
 
