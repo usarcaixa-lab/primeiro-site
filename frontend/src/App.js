@@ -6,10 +6,23 @@ import Categories from './components/Categories';
 import InfoSection from './components/InfoSection';
 import FAQ from './components/FAQ';
 import Footer from './components/Footer';
+import Checkout from './components/Checkout';
 import { Toaster } from './components/ui/toaster';
 import './App.css';
 
-const Home = () => {
+const Home = ({ addToCart }) => {
+  return (
+    <>
+      <Hero />
+      <Categories addToCart={addToCart} />
+      <InfoSection />
+      <FAQ />
+      <Footer />
+    </>
+  );
+};
+
+function App() {
   const [cartItems, setCartItems] = useState([]);
   const [cartTotal, setCartTotal] = useState(0);
 
@@ -49,25 +62,14 @@ const Home = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#0f0f23]">
-      <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
-      <Hero />
-      <Categories addToCart={addToCart} />
-      <InfoSection />
-      <FAQ />
-      <Footer />
-      <Toaster />
-    </div>
-  );
-};
-
-function App() {
-  return (
     <div className="App">
       <BrowserRouter>
+        <Header cartItems={cartItems} removeFromCart={removeFromCart} cartTotal={cartTotal} />
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<Home addToCart={addToCart} />} />
+          <Route path="/checkout" element={<Checkout cartItems={cartItems} cartTotal={cartTotal} />} />
         </Routes>
+        <Toaster />
       </BrowserRouter>
     </div>
   );
