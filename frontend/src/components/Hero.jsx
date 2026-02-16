@@ -4,7 +4,10 @@ import { ShoppingBag } from 'lucide-react';
 
 const Hero = () => {
   const scrollToCategories = () => {
-    document.getElementById('categories')?.scrollIntoView({ behavior: 'smooth' });
+    const element = document.getElementById('categories');
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
