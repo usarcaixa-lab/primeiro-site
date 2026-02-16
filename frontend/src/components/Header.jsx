@@ -9,9 +9,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from './ui/sheet';
-import { products } from '../mockData';
+import { products, categories } from '../mockData';
 
-const Header = ({ cartItems, removeFromCart, cartTotal }) => {
+const Header = ({ cartItems, removeFromCart, cartTotal, onProductSearch }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState([]);
@@ -31,6 +31,31 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
       setSearchResults([]);
       setShowSearchResults(false);
     }
+  };
+
+  const handleProductClick = (product) => {
+    setSearchQuery('');
+    setShowSearchResults(false);
+    
+    // Navigate to home if not already there
+    if (window.location.pathname !== '/') {
+      navigate('/');
+    }
+    
+    // Wait a bit for navigation then scroll and open category
+    setTimeout(() => {
+      const categoriesSection = document.getElementById('categories');
+      if (categoriesSection) {
+        categoriesSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      
+      // Trigger product search callback to open the category modal
+      if (onProductSearch) {
+        setTimeout(() => {
+          onProductSearch(product);
+        }, 500);
+      }
+    }, 100);
   };
 
   const scrollToSection = (sectionId) => {
@@ -82,7 +107,7 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                 value={searchQuery}
                 onChange={(e) => handleSearch(e.target.value)}
                 onFocus={() => searchQuery && setShowSearchResults(true)}
-                onBlur={() => setTimeout(() => setShowSearchResults(false), 200)}
+                onBlur={() => setTimeout(() => setShowSearchResults(false), 300)}
                 className="w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg pl-10 pr-4 py-2 text-white placeholder-gray-500 focus:outline-none focus:border-purple-500"
               />
               
@@ -92,17 +117,19 @@ const Header = ({ cartItems, removeFromCart, cartTotal }) => {
                   {searchResults.map((product) => (
                     <div
                       key={product.id}
-                      className="p-3 hover:bg-purple-500/10 cursor-pointer border-b border-purple-500/10 last:border-b-0"
-                      onClick={() => {
-                        scrollToSection('categories');
-                        setSearchQuery('');
-                        setShowSearchResults(false);
-                      }}
+                      className="p-3 hover:bg-purple-500/10 cursor-pointer border-b border-purple-500/10 last:border-b-0 transition-colors"
+                      onClick={() => handleProductClick(product)}
                     >
                       <p className="text-white font-medium">{product.name}</p>
-                      <p className="text-sm text-gray-400">{product.category} • R$ {product.price.toFixed(2)}</p>
+                      <p className="text-sm text-gray-400 capitalize">{product.category} • R$ {product.price.toFixed(2)}</p>
                     </div>
                   ))}
+                </div>
+              )}
+              
+              {showSearchResults && searchQuery && searchResults.length === 0 && (
+                <div className="absolute top-full mt-2 w-full bg-[#1a1a2e] border border-purple-500/30 rounded-lg shadow-lg p-4 z-50">
+                  <p className="text-gray-400 text-center">Nenhum produto encontrado</p>
                 </div>
               )}
             </div>
